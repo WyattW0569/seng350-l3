@@ -60,17 +60,20 @@ public class Client {
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 Random random = new Random();
 
+                // Capture 1 live screenshot at startup (only 1 system permission prompt!)
+                System.out.println("Capturing initial screenshot...");
+                BufferedImage screenshot = robot.createScreenCapture(screenRect);
+                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                ImageIO.write(screenshot, "jpg", baos);
+                byte[] imagePayload = baos.toByteArray();
+                System.out.println("Screenshot ready (" + imagePayload.length + " bytes). Starting transmission...");
+
                 int limit = (maxImages == 0) ? 600 : maxImages;
+                long totalLatencyMs = 0;
 
                 for (int i = 0; i < limit; i++) {
                     try {
-                        // 1. Capture screenshot to byte array
-                        BufferedImage screenshot = robot.createScreenCapture(screenRect);
-                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                        ImageIO.write(screenshot, "jpg", baos);
-                        byte[] imagePayload = baos.toByteArray();
-
-                        // 2. Determine tag based on probabilities
+                        // 1. Determine tag based on probabilities
                         String timestamp = LocalDateTime.now().format(formatter);
                         int roll = random.nextInt(100);
                         String tag;
@@ -82,21 +85,30 @@ public class Client {
                             tag = "NORMAL";
                         }
 
-                        // 3. Send message to OCC
+                        // 2. Build message
                         BusMsg msg = new BusMsg(busID, tag, timestamp, imagePayload);
+
+                        // 3. Send message and measure round-trip latency
+                        long startSend = System.currentTimeMillis();
                         occManagerPrx.sendMessage(msg);
+                        long latency = System.currentTimeMillis() - startSend;
+                        totalLatencyMs += latency;
 
                         // Sleep between sends (skip sleep after the last image)
                         if (i < limit - 1) {
                             Thread.sleep(frequencyMs);
                         }
                     } catch (Exception e) {
-                        System.err.println("Failed to capture or send screenshot on iteration " + i);
+                        System.err.println("Failed to send on iteration " + i);
                         e.printStackTrace();
                     }
                 }
 
-                System.out.println("Finished sending " + limit + " screenshots. Waiting for notifications...");
+                double avgLatencyMs = (double) totalLatencyMs / limit;
+                System.out.printf("%n>>> Bus %d Finished %d messages | Average Latency: %.2f ms <<<%n",
+                        busID, limit, avgLatencyMs);
+
+                System.out.println("Waiting for remaining notifications...");
                 communicator.waitForShutdown();
 
             } catch (Exception e) {
