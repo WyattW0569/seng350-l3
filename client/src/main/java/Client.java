@@ -1,97 +1,107 @@
-import java.io.FilenameFilter;
+import java.awt.Rectangle;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.net.Inet4Address;
-import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
-import java.io.File;
 import java.util.Random;
+import javax.imageio.ImageIO;
 
 import com.zeroc.Ice.ObjectAdapter;
 import com.zeroc.Ice.ObjectPrx;
 import com.zeroc.Ice.Util;
 
-import Demo.CallbackPrx;
-import Demo.ChatManagerPrx;
 import Demo.BusMsg;
+import Demo.BusObserverPrx;
+import Demo.OCCManagerPrx;
 
 public class Client {
     public static void main(String[] args) {
+        if (args.length < 5) {
+            System.err.println(
+                    "Usage: java Client <busID> <maxImages> <frequencyMs> <generalInterestPercentage> <criticalPercentage>");
+            System.exit(1);
+        }
+
         try (com.zeroc.Ice.Communicator communicator = com.zeroc.Ice.Util.initialize(args, "client.cfg")) {
 
-            Demo.ChatManagerPrx chatManagerPrx = Demo.ChatManagerPrx
+            Demo.OCCManagerPrx occManagerPrx = Demo.OCCManagerPrx
                     .checkedCast(communicator.propertyToProxy("ChatManager.Proxy"));
-            if (args.length < 4) {
-                System.err.println("Usage: java Client <busID> <maxImages> <frequencyMs> <generalInterestPercentage>");
-                System.exit(1);
+
+            if (occManagerPrx == null) {
+                System.err.println("Invalid proxy for OCCManager");
+                return;
             }
+
             try {
-                //Directory name / Bus ID
                 int busID = Integer.parseInt(args[0]);
-                // Maximum number of images to send
                 int maxImages = Integer.parseInt(args[1]);
-                // Frequency for sending images in milliseconds
                 int frequencyMs = Integer.parseInt(args[2]);
-                // Percentage of images tagged with general interest
                 int generalInterestPercentage = Integer.parseInt(args[3]);
+                int criticalPercentage = Integer.parseInt(args[4]);
 
-
-                CallbackImp callbackImp = new CallbackImp(chatManagerPrx);
+                // Set up local callback adapter and register as observer
+                BusObserverImp observerImp = new BusObserverImp(occManagerPrx);
                 ObjectAdapter adapter = communicator.createObjectAdapter("Callback");
-                ObjectPrx objectPrx = adapter.add(callbackImp, Util.stringToIdentity("Callback"));
+                ObjectPrx objectPrx = adapter.add(observerImp, Util.stringToIdentity("Callback"));
                 adapter.activate();
 
-                CallbackPrx prx = CallbackPrx.uncheckedCast(objectPrx);
-                chatManagerPrx.subscribe(prx);
+                BusObserverPrx prx = BusObserverPrx.uncheckedCast(objectPrx);
+                occManagerPrx.subscribe(busID, prx);
 
                 String hostname = Inet4Address.getLocalHost().getHostName();
-                System.out.println("hostname: " + hostname);
+                System.out.println("Host: " + hostname + " | Bus ID " + busID + " subscribed.");
 
-                String directoryPath = "./" + Integer.toString(busID) + "/";
-                File directory = new File(directoryPath);
-                if (!directory.exists() || !directory.isDirectory()) {
-                    System.err.println("Directory " + directoryPath + " does not exist or is not a directory");
-                    return;
-                }
-                FilenameFilter jpgFilter = (directory1, name) -> name.toLowerCase().endsWith(".jpg");
-                File[] imageFiles = directory.listFiles(jpgFilter);
-                if (imageFiles == null || imageFiles.length == 0) {
-                    System.err.println("No JPG images found in directory " + directoryPath);
-                    return;
-                }
+                // Set up screenshot capture
+                Robot robot = new Robot();
+                Rectangle screenRect = new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                Random random = new Random();
 
-                int limit = (maxImages == 0) ? imageFiles.length : Math.min(maxImages, imageFiles.length);
+                int limit = (maxImages == 0) ? 600 : maxImages;
 
                 for (int i = 0; i < limit; i++) {
-                    File imageFile = imageFiles[i];
                     try {
-                        byte[] imagePayload = Files.readAllBytes(imageFile.toPath());
-                        // Message format to bus goes here
-                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                        // 1. Capture screenshot to byte array
+                        BufferedImage screenshot = robot.createScreenCapture(screenRect);
+                        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                        ImageIO.write(screenshot, "jpg", baos);
+                        byte[] imagePayload = baos.toByteArray();
+
+                        // 2. Determine tag based on probabilities
                         String timestamp = LocalDateTime.now().format(formatter);
-                        Random random = new Random();
-                        int randomInt = random.nextInt(100);
-                        String tag = (randomInt < generalInterestPercentage) ? "GENERALINTEREST" : "NORMAL";
+                        int roll = random.nextInt(100);
+                        String tag;
+                        if (roll < criticalPercentage) {
+                            tag = "CRITICAL";
+                        } else if (roll < criticalPercentage + generalInterestPercentage) {
+                            tag = "GENERALINTEREST";
+                        } else {
+                            tag = "NORMAL";
+                        }
+
+                        // 3. Send message to OCC
                         BusMsg msg = new BusMsg(busID, tag, timestamp, imagePayload);
-                        chatManagerPrx.sendMessage(msg);
-                        //now sleep before send next message
-                        //avoid sleep after very last image
+                        occManagerPrx.sendMessage(msg);
+
+                        // Sleep between sends (skip sleep after the last image)
                         if (i < limit - 1) {
                             Thread.sleep(frequencyMs);
                         }
                     } catch (Exception e) {
-                        System.err.println("Failed to read or send image: " + imageFile.getName());
+                        System.err.println("Failed to capture or send screenshot on iteration " + i);
                         e.printStackTrace();
                     }
                 }
 
+                System.out.println("Finished sending " + limit + " screenshots. Waiting for notifications...");
                 communicator.waitForShutdown();
 
             } catch (Exception e) {
-                // saveMessage(dest,)
                 e.printStackTrace();
             }
         }
-
     }
 }

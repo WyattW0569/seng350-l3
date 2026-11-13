@@ -10,16 +10,13 @@ module Demo
         ImgPayload image;
     };
 
-    interface Callback{
+    interface BusObserver {
         void notifyCallback(string msg);
     }
-    interface ChatManager{
 
-        void subscribe(Callback* callback);
-
+    interface OCCManager {
+        void subscribe(int busId, BusObserver* observer);
         StringSeq getState();
-
         void sendMessage(BusMsg msg);
     }
-
 }

@@ -4,8 +4,8 @@ public class Server {
             String value = communicator.getProperties().getProperty("name");
             com.zeroc.Ice.ObjectAdapter adapter = communicator.createObjectAdapter("Service");
 
-            ChatManagerImp chatManagerImp = new ChatManagerImp();
-            adapter.add(chatManagerImp, com.zeroc.Ice.Util.stringToIdentity("ChatManager"));
+            OCCManagerImp occManagerImp = new OCCManagerImp();
+            adapter.add(occManagerImp, com.zeroc.Ice.Util.stringToIdentity("OCCManager"));
             adapter.activate();
             communicator.waitForShutdown();
         }

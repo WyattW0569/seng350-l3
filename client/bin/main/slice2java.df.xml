@@ -1,15 +1,16 @@
 <state>
-  <timestamp value='1793341753212' />
+  <timestamp value='1794533016990' />
   <sourceSet name='default'>
-    <source name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/Callback.ice'>
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/Callback.java' />
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/ChatManager.java' />
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/CallbackPrx.java' />
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/_CallbackPrxI.java' />
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/ChatManagerPrx.java' />
-      <file name='/home/gtamura/own/cursos/swarch/resources/ICE/callback-threadpool/client/build/generated-src/Demo/_ChatManagerPrxI.java' />
+    <source name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/Callback.ice'>
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/BusMsg.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/BusObserver.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/OCCManager.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/BusObserverPrx.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/_BusObserverPrxI.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/OCCManagerPrx.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/client/build/generated-src/Demo/_OCCManagerPrxI.java' />
     </source>
-    <arg value='/opt/Ice-3.7.9/bin/slice2java' />
-    <arg value='-I/opt/Ice-3.7.9/slice' />
+    <arg value='/usr/bin/slice2java' />
+    <arg value='-I/usr/share/ice/slice' />
   </sourceSet>
 </state>
