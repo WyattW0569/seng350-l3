@@ -55,6 +55,116 @@ public interface OCCManagerPrx extends com.zeroc.Ice.ObjectPrx
         return f;
     }
 
+    default void unsubscribe(int busId)
+    {
+        unsubscribe(busId, com.zeroc.Ice.ObjectPrx.noExplicitContext);
+    }
+
+    default void unsubscribe(int busId, java.util.Map<String, String> context)
+    {
+        _iceI_unsubscribeAsync(busId, context, true).waitForResponse();
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> unsubscribeAsync(int busId)
+    {
+        return _iceI_unsubscribeAsync(busId, com.zeroc.Ice.ObjectPrx.noExplicitContext, false);
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> unsubscribeAsync(int busId, java.util.Map<String, String> context)
+    {
+        return _iceI_unsubscribeAsync(busId, context, false);
+    }
+
+    /**
+     * @hidden
+     * @param iceP_busId -
+     * @param context -
+     * @param sync -
+     * @return -
+     **/
+    default com.zeroc.IceInternal.OutgoingAsync<Void> _iceI_unsubscribeAsync(int iceP_busId, java.util.Map<String, String> context, boolean sync)
+    {
+        com.zeroc.IceInternal.OutgoingAsync<Void> f = new com.zeroc.IceInternal.OutgoingAsync<>(this, "unsubscribe", null, sync, null);
+        f.invoke(false, context, null, ostr -> {
+                     ostr.writeInt(iceP_busId);
+                 }, null);
+        return f;
+    }
+
+    default void subscribeOperator(String operatorId, OperatorViewPrx view)
+    {
+        subscribeOperator(operatorId, view, com.zeroc.Ice.ObjectPrx.noExplicitContext);
+    }
+
+    default void subscribeOperator(String operatorId, OperatorViewPrx view, java.util.Map<String, String> context)
+    {
+        _iceI_subscribeOperatorAsync(operatorId, view, context, true).waitForResponse();
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> subscribeOperatorAsync(String operatorId, OperatorViewPrx view)
+    {
+        return _iceI_subscribeOperatorAsync(operatorId, view, com.zeroc.Ice.ObjectPrx.noExplicitContext, false);
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> subscribeOperatorAsync(String operatorId, OperatorViewPrx view, java.util.Map<String, String> context)
+    {
+        return _iceI_subscribeOperatorAsync(operatorId, view, context, false);
+    }
+
+    /**
+     * @hidden
+     * @param iceP_operatorId -
+     * @param iceP_view -
+     * @param context -
+     * @param sync -
+     * @return -
+     **/
+    default com.zeroc.IceInternal.OutgoingAsync<Void> _iceI_subscribeOperatorAsync(String iceP_operatorId, OperatorViewPrx iceP_view, java.util.Map<String, String> context, boolean sync)
+    {
+        com.zeroc.IceInternal.OutgoingAsync<Void> f = new com.zeroc.IceInternal.OutgoingAsync<>(this, "subscribeOperator", null, sync, null);
+        f.invoke(false, context, null, ostr -> {
+                     ostr.writeString(iceP_operatorId);
+                     ostr.writeProxy(iceP_view);
+                 }, null);
+        return f;
+    }
+
+    default void unsubscribeOperator(String operatorId)
+    {
+        unsubscribeOperator(operatorId, com.zeroc.Ice.ObjectPrx.noExplicitContext);
+    }
+
+    default void unsubscribeOperator(String operatorId, java.util.Map<String, String> context)
+    {
+        _iceI_unsubscribeOperatorAsync(operatorId, context, true).waitForResponse();
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> unsubscribeOperatorAsync(String operatorId)
+    {
+        return _iceI_unsubscribeOperatorAsync(operatorId, com.zeroc.Ice.ObjectPrx.noExplicitContext, false);
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> unsubscribeOperatorAsync(String operatorId, java.util.Map<String, String> context)
+    {
+        return _iceI_unsubscribeOperatorAsync(operatorId, context, false);
+    }
+
+    /**
+     * @hidden
+     * @param iceP_operatorId -
+     * @param context -
+     * @param sync -
+     * @return -
+     **/
+    default com.zeroc.IceInternal.OutgoingAsync<Void> _iceI_unsubscribeOperatorAsync(String iceP_operatorId, java.util.Map<String, String> context, boolean sync)
+    {
+        com.zeroc.IceInternal.OutgoingAsync<Void> f = new com.zeroc.IceInternal.OutgoingAsync<>(this, "unsubscribeOperator", null, sync, null);
+        f.invoke(false, context, null, ostr -> {
+                     ostr.writeString(iceP_operatorId);
+                 }, null);
+        return f;
+    }
+
     default String[] getState()
     {
         return getState(com.zeroc.Ice.ObjectPrx.noExplicitContext);
@@ -125,6 +235,76 @@ public interface OCCManagerPrx extends com.zeroc.Ice.ObjectPrx
         f.invoke(false, context, null, ostr -> {
                      BusMsg.ice_write(ostr, iceP_msg);
                  }, null);
+        return f;
+    }
+
+    default int getArchivedCount()
+    {
+        return getArchivedCount(com.zeroc.Ice.ObjectPrx.noExplicitContext);
+    }
+
+    default int getArchivedCount(java.util.Map<String, String> context)
+    {
+        return _iceI_getArchivedCountAsync(context, true).waitForResponse();
+    }
+
+    default java.util.concurrent.CompletableFuture<java.lang.Integer> getArchivedCountAsync()
+    {
+        return _iceI_getArchivedCountAsync(com.zeroc.Ice.ObjectPrx.noExplicitContext, false);
+    }
+
+    default java.util.concurrent.CompletableFuture<java.lang.Integer> getArchivedCountAsync(java.util.Map<String, String> context)
+    {
+        return _iceI_getArchivedCountAsync(context, false);
+    }
+
+    /**
+     * @hidden
+     * @param context -
+     * @param sync -
+     * @return -
+     **/
+    default com.zeroc.IceInternal.OutgoingAsync<java.lang.Integer> _iceI_getArchivedCountAsync(java.util.Map<String, String> context, boolean sync)
+    {
+        com.zeroc.IceInternal.OutgoingAsync<java.lang.Integer> f = new com.zeroc.IceInternal.OutgoingAsync<>(this, "getArchivedCount", null, sync, null);
+        f.invoke(true, context, null, null, istr -> {
+                     int ret;
+                     ret = istr.readInt();
+                     return ret;
+                 });
+        return f;
+    }
+
+    default void resetMetrics()
+    {
+        resetMetrics(com.zeroc.Ice.ObjectPrx.noExplicitContext);
+    }
+
+    default void resetMetrics(java.util.Map<String, String> context)
+    {
+        _iceI_resetMetricsAsync(context, true).waitForResponse();
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> resetMetricsAsync()
+    {
+        return _iceI_resetMetricsAsync(com.zeroc.Ice.ObjectPrx.noExplicitContext, false);
+    }
+
+    default java.util.concurrent.CompletableFuture<Void> resetMetricsAsync(java.util.Map<String, String> context)
+    {
+        return _iceI_resetMetricsAsync(context, false);
+    }
+
+    /**
+     * @hidden
+     * @param context -
+     * @param sync -
+     * @return -
+     **/
+    default com.zeroc.IceInternal.OutgoingAsync<Void> _iceI_resetMetricsAsync(java.util.Map<String, String> context, boolean sync)
+    {
+        com.zeroc.IceInternal.OutgoingAsync<Void> f = new com.zeroc.IceInternal.OutgoingAsync<>(this, "resetMetrics", null, sync, null);
+        f.invoke(false, context, null, null, null);
         return f;
     }
 

@@ -1,14 +1,20 @@
 <state>
-  <timestamp value='1794535716368' />
+  <timestamp value='1795741333243' />
   <sourceSet name='default'>
     <source name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/Callback.ice'>
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/BusMsg.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/BusObserver.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/OperatorView.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/OCCManager.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/Broker.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/BusObserverPrx.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/_BusObserverPrxI.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/OperatorViewPrx.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/_OperatorViewPrxI.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/OCCManagerPrx.java' />
       <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/_OCCManagerPrxI.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/BrokerPrx.java' />
+      <file name='/home/wyatt/Documents/Courses/Year 4/SENG 350/Lab 3/seng350-l3/server/build/generated-src/Demo/_BrokerPrxI.java' />
     </source>
     <arg value='/usr/bin/slice2java' />
     <arg value='-I/usr/share/ice/slice' />

@@ -8,6 +8,8 @@
  */
 
 rootProject.name = 'callback'
+include ':broker'
+project(':broker').projectDir = new File("broker")
 include ':server'
 project(':server').projectDir = new File("server")
 include ':client'

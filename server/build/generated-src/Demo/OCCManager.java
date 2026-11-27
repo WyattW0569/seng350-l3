@@ -19,9 +19,19 @@ public interface OCCManager extends com.zeroc.Ice.Object
 {
     void subscribe(int busId, BusObserverPrx observer, com.zeroc.Ice.Current current);
 
+    void unsubscribe(int busId, com.zeroc.Ice.Current current);
+
+    void subscribeOperator(String operatorId, OperatorViewPrx view, com.zeroc.Ice.Current current);
+
+    void unsubscribeOperator(String operatorId, com.zeroc.Ice.Current current);
+
     String[] getState(com.zeroc.Ice.Current current);
 
     void sendMessage(BusMsg msg, com.zeroc.Ice.Current current);
+
+    int getArchivedCount(com.zeroc.Ice.Current current);
+
+    void resetMetrics(com.zeroc.Ice.Current current);
 
     /** @hidden */
     static final String[] _iceIds =
@@ -74,6 +84,62 @@ public interface OCCManager extends com.zeroc.Ice.Object
      * @param current -
      * @return -
     **/
+    static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_unsubscribe(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
+    {
+        com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
+        com.zeroc.Ice.InputStream istr = inS.startReadParams();
+        int iceP_busId;
+        iceP_busId = istr.readInt();
+        inS.endReadParams();
+        obj.unsubscribe(iceP_busId, current);
+        return inS.setResult(inS.writeEmptyParams());
+    }
+
+    /**
+     * @hidden
+     * @param obj -
+     * @param inS -
+     * @param current -
+     * @return -
+    **/
+    static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_subscribeOperator(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
+    {
+        com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
+        com.zeroc.Ice.InputStream istr = inS.startReadParams();
+        String iceP_operatorId;
+        OperatorViewPrx iceP_view;
+        iceP_operatorId = istr.readString();
+        iceP_view = OperatorViewPrx.uncheckedCast(istr.readProxy());
+        inS.endReadParams();
+        obj.subscribeOperator(iceP_operatorId, iceP_view, current);
+        return inS.setResult(inS.writeEmptyParams());
+    }
+
+    /**
+     * @hidden
+     * @param obj -
+     * @param inS -
+     * @param current -
+     * @return -
+    **/
+    static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_unsubscribeOperator(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
+    {
+        com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
+        com.zeroc.Ice.InputStream istr = inS.startReadParams();
+        String iceP_operatorId;
+        iceP_operatorId = istr.readString();
+        inS.endReadParams();
+        obj.unsubscribeOperator(iceP_operatorId, current);
+        return inS.setResult(inS.writeEmptyParams());
+    }
+
+    /**
+     * @hidden
+     * @param obj -
+     * @param inS -
+     * @param current -
+     * @return -
+    **/
     static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_getState(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
     {
         com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
@@ -103,16 +169,54 @@ public interface OCCManager extends com.zeroc.Ice.Object
         return inS.setResult(inS.writeEmptyParams());
     }
 
+    /**
+     * @hidden
+     * @param obj -
+     * @param inS -
+     * @param current -
+     * @return -
+    **/
+    static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_getArchivedCount(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
+    {
+        com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
+        inS.readEmptyParams();
+        int ret = obj.getArchivedCount(current);
+        com.zeroc.Ice.OutputStream ostr = inS.startWriteParams();
+        ostr.writeInt(ret);
+        inS.endWriteParams(ostr);
+        return inS.setResult(ostr);
+    }
+
+    /**
+     * @hidden
+     * @param obj -
+     * @param inS -
+     * @param current -
+     * @return -
+    **/
+    static java.util.concurrent.CompletionStage<com.zeroc.Ice.OutputStream> _iceD_resetMetrics(OCCManager obj, final com.zeroc.IceInternal.Incoming inS, com.zeroc.Ice.Current current)
+    {
+        com.zeroc.Ice.Object._iceCheckMode(null, current.mode);
+        inS.readEmptyParams();
+        obj.resetMetrics(current);
+        return inS.setResult(inS.writeEmptyParams());
+    }
+
     /** @hidden */
     final static String[] _iceOps =
     {
+        "getArchivedCount",
         "getState",
         "ice_id",
         "ice_ids",
         "ice_isA",
         "ice_ping",
+        "resetMetrics",
         "sendMessage",
-        "subscribe"
+        "subscribe",
+        "subscribeOperator",
+        "unsubscribe",
+        "unsubscribeOperator"
     };
 
     /** @hidden */
@@ -130,31 +234,51 @@ public interface OCCManager extends com.zeroc.Ice.Object
         {
             case 0:
             {
-                return _iceD_getState(this, in, current);
+                return _iceD_getArchivedCount(this, in, current);
             }
             case 1:
             {
-                return com.zeroc.Ice.Object._iceD_ice_id(this, in, current);
+                return _iceD_getState(this, in, current);
             }
             case 2:
             {
-                return com.zeroc.Ice.Object._iceD_ice_ids(this, in, current);
+                return com.zeroc.Ice.Object._iceD_ice_id(this, in, current);
             }
             case 3:
             {
-                return com.zeroc.Ice.Object._iceD_ice_isA(this, in, current);
+                return com.zeroc.Ice.Object._iceD_ice_ids(this, in, current);
             }
             case 4:
             {
-                return com.zeroc.Ice.Object._iceD_ice_ping(this, in, current);
+                return com.zeroc.Ice.Object._iceD_ice_isA(this, in, current);
             }
             case 5:
             {
-                return _iceD_sendMessage(this, in, current);
+                return com.zeroc.Ice.Object._iceD_ice_ping(this, in, current);
             }
             case 6:
             {
+                return _iceD_resetMetrics(this, in, current);
+            }
+            case 7:
+            {
+                return _iceD_sendMessage(this, in, current);
+            }
+            case 8:
+            {
                 return _iceD_subscribe(this, in, current);
+            }
+            case 9:
+            {
+                return _iceD_subscribeOperator(this, in, current);
+            }
+            case 10:
+            {
+                return _iceD_unsubscribe(this, in, current);
+            }
+            case 11:
+            {
+                return _iceD_unsubscribeOperator(this, in, current);
             }
         }
 
